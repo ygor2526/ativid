@@ -1,0 +1,417 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Scratch Pad
+meta:
+  id: wrk_scratchpad
+  created: 1795713347906
+  modified: 1796134938137
+  description: >-
+    # Mensageiro Local — Arquitetura MVC
+
+
+    API RESTful desenvolvida em Node.js, Express e ES Modules para envio,
+    listagem e persistência local de mensagens, estruturada no padrão
+    **Model-View-Controller (MVC)**.
+
+
+    ## Estrutura de Pastas
+
+    - `server.js`: Inicialização do servidor Express na porta 3000 e
+    configuração de middlewares.
+
+    - `routes/mensagemRoutes.js`: Mapeamento das rotas HTTP da aplicação.
+
+    - `controllers/mensagemController.js`: Validação de regras de negócio, tipos
+    de dados, limites de caracteres e controle de respostas HTTP.
+
+    - `models/mensagemModel.js`: Leitura e escrita sequencial persistida no
+    arquivo `data/mensagens.json`.
+
+    - `views/`: Interface web que consome a API e atualiza o mural
+    automaticamente a cada 3 segundos.
+
+
+    ## Como Executar Localmente
+
+    1. Instale as dependências: `npm install`
+
+    2. Inicie o servidor: `npm start`
+
+    3. URL Base: `http://localhost:3000`
+
+
+    ## Tabela de Endpoints
+
+
+    | Método | Rota | Descrição | Status Esperado |
+
+    | :--- | :--- | :--- | :---: |
+
+    | `GET` | `/status` | Verifica se a API está online e a sprint atual | `200
+    OK` |
+
+    | `GET` | `/sobre` | Retorna informações institucionais do projeto | `200
+    OK` |
+
+    | `GET` | `/mensagens` | Lista todas as mensagens salvas em
+    `data/mensagens.json` | `200 OK` |
+
+    | `GET` | `/mensagens/:id` | Consulta uma mensagem específica pelo ID |
+    `200` / `404` |
+
+    | `GET` | `/total-mensagens` | Retorna a contagem total de mensagens
+    registradas | `200 OK` |
+
+    | `POST` | `/mensagens` | Valida e cria uma nova mensagem no arquivo JSON |
+    `201` / `400` / `500` |
+
+    | `PUT` | `/mensagens/:id` | Atualiza uma mensagem existente pelo ID (padrão
+    REST) | `200` / `400` / `404` |
+
+    | `DELETE` | `/mensagens/:id` | Remove uma mensagem existente pelo ID
+    (padrão REST) | `200` / `404` |
+
+
+    ## Integrantes do Grupo
+
+    - Ygor Martins
+
+
+    > **Aviso de Segurança e Privacidade:** Esta API não possui autenticação e
+    destina-se exclusivamente ao uso em ambiente local (`localhost`). Utilize
+    apenas dados fictícios durante os testes.
+collection:
+  - name: GET
+    meta:
+      id: fld_a1ea364e39674e5794ec7980ad2a5d0f
+      created: 1796134584743
+      modified: 1796134584743
+      sortKey: -1796134584743
+      description: ""
+    children:
+      - url: http://localhost:3000/status
+        name: "[GET] Status da API"
+        meta:
+          id: req_59c2a8f735534a84a5d82ecc028dab75
+          created: 1796134966532
+          modified: 1796135086905
+          isPrivate: false
+          description: >-
+            ## Objetivo
+
+            Verifica a disponibilidade do servidor e informa a sprint atual da
+            arquitetura MVC (`mensagemController.status`).
+
+
+            ## Possíveis Respostas
+
+            - **`200 OK`:**
+
+            ```json
+
+            {
+              "status": "online",
+              "sprint": 6
+            }
+          sortKey: -1796134966532
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/sobre
+        name: "[GET] Sobre o Projeto"
+        meta:
+          id: req_ca606b9b9a84453dabe9a97a6f9b7c6b
+          created: 1796135149093
+          modified: 1796135207602
+          isPrivate: false
+          description: >-
+            ## Objetivo
+
+            Retorna a descrição técnica da aplicação
+            (`mensagemController.sobre`).
+
+
+            ## Possíveis Respostas
+
+            - **`200 OK`:** Texto `"Mensageiro Local com Node.js, Express e ES
+            Modules."`
+          sortKey: -1796135149093
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/mensagens
+        name: "[GET] Listar Mensagens"
+        meta:
+          id: req_095d0c2c053f42a8bb9a686656c246c6
+          created: 1796135221440
+          modified: 1796135333289
+          isPrivate: false
+          description: >-
+            ## Objetivo
+
+            Lê e retorna todas as mensagens persistidas em `data/mensagens.json`
+            (`mensagemController.listarMensagens` ->
+            `mensagemModel.listarTodas`).
+
+
+            ## Possíveis Respostas
+
+            - **`200 OK`:** Array de objetos contendo `id`, `usuario`, `texto` e
+            `data`.
+
+            - **`500 Internal Server Error`:** `{ "erro": "Não foi possível ler
+            as mensagens." }`
+          sortKey: -1796135221440
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/mensagens/1
+        name: "[GET] Consultar Mensagem por ID"
+        meta:
+          id: req_ccf2c294e84e464e8815fbb7f8f7aaa5
+          created: 1796135360032
+          modified: 1796136580913
+          isPrivate: false
+          description: |-
+            {
+              "usuario": "Aluno Teste",
+              "texto": "Mensagem enviada pelo MVC"
+            }
+          sortKey: -1796135360032
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/total-mensagens
+        name: "[GET] Total de Mensagens"
+        meta:
+          id: req_e0cc8e71a47d4556b5c8d20dac37ebf3
+          created: 1796135642431
+          modified: 1796135676740
+          isPrivate: false
+          description: ""
+          sortKey: -1796135642431
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: POST
+    meta:
+      id: fld_d535d72a140f4eec9d312dcc987cf50e
+      created: 1796134842318
+      modified: 1796134842318
+      sortKey: -1796134842318
+      description: ""
+    children:
+      - url: http://localhost:3000/mensagens
+        name: "[POST] Enviar Mensagem"
+        meta:
+          id: req_dfaa9b4077f84e81986f0243d73e0dbd
+          created: 1796135477426
+          modified: 1796136393727
+          isPrivate: false
+          description: >-
+            ## Objetivo
+
+            Valida e persiste uma nova mensagem no arquivo `data/mensagens.json`
+            utilizando fila sequencial no Model
+            (`mensagemController.enviarMensagem` ->
+            `mensagemModel.criarMensagem`).
+
+
+            ## Headers
+
+            - `Content-Type: application/json`
+
+
+            ## Corpo da Requisição (Body JSON)
+
+            | Campo | Tipo | Obrigatório | Regra de Validação |
+
+            | :--- | :--- | :---: | :--- |
+
+            | `usuario` | `string` | Sim | Não pode ser vazio; máximo de **40
+            caracteres** |
+
+            | `texto` | `string` | Sim | Não pode ser vazio; máximo de **500
+            caracteres** |
+
+
+            ```json
+
+            {
+              "usuario": "Aluno Teste",
+              "texto": "Mensagem enviada pelo MVC"
+            }
+          sortKey: -1796135477426
+        method: POST
+        body:
+          mimeType: application/json
+          text: ""
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: PUT
+    meta:
+      id: fld_ed4ada11ed52456e8319215d791259e6
+      created: 1796134851534
+      modified: 1796134851534
+      sortKey: -1796134851534
+      description: ""
+    children:
+      - url: http://localhost:3000/mensagens/1
+        name: "[PUT] Atualizar Mensagem por ID"
+        meta:
+          id: req_dc882165f5754eedbe4106171a967630
+          created: 1796135763799
+          modified: 1796135807057
+          isPrivate: false
+          description: >-
+            ## Objetivo
+
+            Atualiza o `usuario` e o `texto` de uma mensagem existente
+            identificada pelo parâmetro `:id` (padrão REST).
+
+
+            ## Headers
+
+            - `Content-Type: application/json`
+
+
+            ## Corpo da Requisição (Body JSON)
+
+            | Campo | Tipo | Obrigatório | Regra de Validação |
+
+            | :--- | :--- | :---: | :--- |
+
+            | `usuario` | `string` | Sim | Não pode ser vazio; máximo de **40
+            caracteres** |
+
+            | `texto` | `string` | Sim | Não pode ser vazio; máximo de **500
+            caracteres** |
+
+
+            ## Possíveis Respostas
+
+            - **`200 OK`:** Mensagem atualizada com sucesso.
+
+            - **`400 Bad Request`:** Dados inválidos ou acima do limite de
+            caracteres.
+
+            - **`404 Not Found`:** `{ "erro": "Mensagem não encontrada." }`
+          sortKey: -1796135763799
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "usuario": "Aluno Teste",
+              "texto": "Mensagem editada"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: DELETE
+    meta:
+      id: fld_942f0a959e9e438fbb740b59b97a8319
+      created: 1796134861433
+      modified: 1796134861433
+      sortKey: -1796134861433
+      description: ""
+    children:
+      - url: http://localhost:3000/mensagens/1
+        name: "[DELETE] Remover Mensagem por ID"
+        meta:
+          id: req_47cd275a5f884ce3a2917de5cfeacb8d
+          created: 1796135816149
+          modified: 1796135849090
+          isPrivate: false
+          description: >-
+            ## Objetivo
+
+            Remove permanentemente uma mensagem de `data/mensagens.json` com
+            base no parâmetro `:id` (padrão REST).
+
+
+            ## Parâmetros de Rota
+
+            | Parâmetro | Tipo | Obrigatório | Descrição |
+
+            | :--- | :--- | :---: | :--- |
+
+            | `id` | `number` | Sim | Identificador único da mensagem a ser
+            removida |
+
+
+            ## Possíveis Respostas
+
+            - **`200 OK`:** `{ "mensagem": "Mensagem removida com sucesso." }`
+
+            - **`404 Not Found`:** `{ "erro": "Mensagem não encontrada." }`
+          sortKey: -1796135816149
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1795715506307
+    modified: 1795715506307
+environments:
+  name: Base Environment
+  meta:
+    id: env_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1795715505977
+    modified: 1795715505977
+    isPrivate: false

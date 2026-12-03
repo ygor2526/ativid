@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "usuario": "Aluno Teste",
+    "texto": "Mensagem enviada pelo MVC",
+    "data": "2026-12-01T14:32:15.433Z"
+  },
+  {
+    "id": 2,
+    "usuario": "Aluno Teste",
+    "texto": "Mensagem enviada pelo MVC",
+    "data": "2026-12-01T14:42:07.064Z"
+  }
+]
